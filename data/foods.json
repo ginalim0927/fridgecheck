@@ -1,1 +1,79 @@
-{}
+{
+  "source": "FoodSafety.gov Cold Food Storage Chart",
+  "sourceUrl": "https://www.foodsafety.gov/food-safety-charts/cold-food-storage-charts",
+  "foods": [
+    {
+      "category": "Raw chicken or turkey",
+      "recommendedRangeDays": [1, 1],
+      "conservativeStorageDays": 1,
+      "dateType": "purchase"
+    },
+    {
+      "category": "Raw ground meat",
+      "recommendedRangeDays": [1, 1],
+      "conservativeStorageDays": 1,
+      "dateType": "purchase"
+    },
+    {
+      "category": "Raw steak, pork chops, or roasts",
+      "recommendedRangeDays": [3, 3],
+      "conservativeStorageDays": 3,
+      "dateType": "purchase"
+    },
+    {
+      "category": "Raw salmon",
+      "recommendedRangeDays": [1, 1],
+      "conservativeStorageDays": 1,
+      "dateType": "purchase"
+    },
+    {
+      "category": "Cooked meat or poultry",
+      "recommendedRangeDays": [3, 3],
+      "conservativeStorageDays": 3,
+      "dateType": "cooking"
+    },
+    {
+      "category": "Soup and stew",
+      "recommendedRangeDays": [3, 3],
+      "conservativeStorageDays": 3,
+      "dateType": "cooking"
+    },
+    {
+      "category": "Leftover pizza",
+      "recommendedRangeDays": [3, 3],
+      "conservativeStorageDays": 3,
+      "dateType": "cooking"
+    },
+    {
+      "category": "Raw eggs in shell",
+      "recommendedRangeDays": [21, 21],
+      "conservativeStorageDays": 21,
+      "dateType": "purchase"
+    },
+    {
+      "category": "Hard-boiled eggs",
+      "recommendedRangeDays": [7, 7],
+      "conservativeStorageDays": 7,
+      "dateType": "cooking"
+    },
+    {
+      "category": "Opened deli meat",
+      "recommendedRangeDays": [3, 3],
+      "conservativeStorageDays": 3,
+      "dateType": "opening"
+    },
+    {
+      "category": "Bacon",
+      "recommendedRangeDays": [7, 7],
+      "conservativeStorageDays": 7,
+      "dateType": "opening"
+    },
+    {
+      "category": "Other",
+      "recommendedRangeDays": null,
+      "conservativeStorageDays": null,
+      "dateType": "manual",
+      "note": "No official FoodSafety.gov storage duration; manual package date entry required."
+    }
+  ]
+}
