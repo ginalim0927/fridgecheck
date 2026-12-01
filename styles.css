@@ -1,0 +1,20 @@
+:root {
+  --fc-bg: #fdf7f7;
+  --fc-accent: #d9534f;
+  --fc-text: #333333;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--fc-bg);
+  color: var(--fc-text);
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+h1 {
+  color: var(--fc-accent);
+}
