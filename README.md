@@ -1,6 +1,6 @@
 # FridgeCheck
 
-"College students who cook at home waste time figuring out when forgotten food in their refrigerators expires. The smallest version is a single-page web application that tracks refrigerated food and displays a color-coded countdown until its recommended storage deadline."
+"Off-campus College students and working adults who cook at home waste time figuring out when forgotten food in their refrigerators expires. The smallest version is a single-page web application that tracks refrigerated food and displays a color-coded countdown until its recommended storage deadline."
 
 ## Prerequisites
 
