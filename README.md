@@ -11,7 +11,7 @@
 ## Running locally
 
 ```bash
-git clone <repository-url> fridgecheck
+git clone https://github.com/ginalim0927/fridgecheck.git fridgecheck
 cd fridgecheck
 python3 -m http.server 8000
 ```
