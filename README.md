@@ -5,7 +5,7 @@
 ## Prerequisites
 
 - Python 3 — required to run the local development server.
-- Node.js — required to run the automated tests.
+- Node.js — required only for running the automated tests, not for running the application.
 - Podman — optional — required to run the container.
 
 ## Running locally
@@ -22,9 +22,18 @@ No build step is required for local execution. The app uses plain HTML, CSS, van
 
 ## Running with Podman
 
+On macOS, first initialize and start the Podman machine:
+
+```bash
+podman machine init
+podman machine start
+```
+
+Then build and run:
+
 ```bash
 podman build -t fridgecheck .
-podman run -p 8080:8080 fridgecheck
+podman run -p 8080:8080 --rm fridgecheck
 ```
 
 Then open <http://localhost:8080> in your browser.
@@ -38,13 +47,11 @@ FridgeCheck lets users add refrigerated food items, view a countdown dashboard, 
 - Persist the inventory via browser LocalStorage (`fridgecheck_inventory`).
 - Remove items after consuming or discarding them.
 
-Planned in upcoming issues: additional dashboard features.
-
 ## Deployment
 
 The app is configured for GitHub Pages deployment from the `main` branch root.
 
-1. Push to the `main` branch.
+1. Open a pull request targeting the `main` branch and merge it once approved.
 2. In the repository settings, enable GitHub Pages with source set to the `main` branch / root.
 3. The site will be available at `https://<username>.github.io/fridgecheck/`.
 
@@ -73,9 +80,9 @@ Inventory is stored locally in the user's browser via the LocalStorage key `frid
 
 ## Food safety data source and disclaimer
 
-Storage durations are based on the official FoodSafety.gov Cold Food Storage Chart; the lower end of each recommended storage range is used as a conservative reminder deadline.
+Storage durations are based on the official [FoodSafety.gov Cold Food Storage Chart](https://www.foodsafety.gov/food-safety-charts/cold-food-storage-charts); the lower end of each recommended storage range is used as a conservative reminder deadline.
 
-FridgeCheck makes no food safety guarantees; food may become unsafe before the estimated deadline. Package dates are generally quality indicators rather than guarantees of safety.
+Storage estimates assume proper food handling and refrigeration at 40°F or below. FridgeCheck makes no food safety guarantees; food may become unsafe before the estimated deadline. Package dates are generally quality indicators rather than guarantees of safety.
 
 ## Testing
 
