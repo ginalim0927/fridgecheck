@@ -8,6 +8,7 @@ import {
   isValidStartingDate,
   sortItemsByUrgency,
   getSummary,
+  parseInventory,
 } from "./storage.js";
 
 let foods = { source: "", sourceUrl: "", foods: [] };
@@ -211,7 +212,18 @@ function renderInventory() {
     const urgencyEl = document.createElement("span");
     urgencyEl.className = `urgency-badge urgency-${urgencyInfo.level}`;
     urgencyEl.textContent = urgencyInfo.label;
-    right.append(countdownEl, urgencyEl);
+    const removeBtn = document.createElement("button");
+    removeBtn.className = "food-card-remove";
+    removeBtn.type = "button";
+    removeBtn.textContent = "Remove";
+    removeBtn.addEventListener("click", () => {
+      if (!window.confirm(`Remove "${item.name}" from your fridge?`)) return;
+      inventory = inventory.filter((i) => i.id !== item.id);
+      saveInventory();
+      renderSummary();
+      renderInventory();
+    });
+    right.append(countdownEl, urgencyEl, removeBtn);
     li.append(emojiWrap, body, right);
     inventoryList.appendChild(li);
   });
@@ -244,6 +256,26 @@ function resetForm() {
   foodStatus.textContent = "";
 }
 
+function saveInventory() {
+  try {
+    localStorage.setItem(LOCALSTORAGE_KEY, JSON.stringify(inventory));
+  } catch (error) {
+    // Ignore persistence failures; the app keeps working in memory.
+  }
+}
+
+function loadInventory() {
+  try {
+    const raw = localStorage.getItem(LOCALSTORAGE_KEY);
+    const parsed = raw ? JSON.parse(raw) : null;
+    inventory = parseInventory(parsed);
+  } catch (error) {
+    inventory = [];
+  }
+  renderSummary();
+  renderInventory();
+}
+
 function handleAdd(event) {
   event.preventDefault();
   const error = validateFoodForm();
@@ -271,6 +303,7 @@ function handleAdd(event) {
   });
   resetForm();
   foodStatus.textContent = "Food added successfully!";
+  saveInventory();
   renderSummary();
   renderInventory();
 }
@@ -298,8 +331,7 @@ resetForm();
 updateDateLabel();
 updateDateInputVisibility();
 updatePreview();
-renderSummary();
-renderInventory();
+loadInventory();
 loadFoods();
 
 let lastRenderedDay = getTodayString();

@@ -10,6 +10,7 @@ import {
   isValidStartingDate,
   sortItemsByUrgency,
   getSummary,
+  parseInventory,
 } from "../storage.js";
 
 test("uses the agreed LocalStorage key", () => {
@@ -122,4 +123,20 @@ test("computes summary counts for total, attention, and overdue items", () => {
   assert.equal(summary.total, 4);
   assert.equal(summary.attention, 2);
   assert.equal(summary.overdue, 1);
+});
+
+test("returns an empty inventory when localStorage data is missing or invalid", () => {
+  assert.deepEqual(parseInventory(null), []);
+  assert.deepEqual(parseInventory(undefined), []);
+  assert.deepEqual(parseInventory({ not: "an array" }), []);
+});
+
+test("filters invalid inventory entries", () => {
+  const items = [
+    { id: "1", name: "Chicken", deadline: "2026-12-04" },
+    { name: "No deadline" },
+  ];
+  const parsed = parseInventory(items);
+  assert.equal(parsed.length, 1);
+  assert.equal(parsed[0].id, "1");
 });

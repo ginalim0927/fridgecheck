@@ -27,13 +27,22 @@ Then open <http://localhost:8080> in your browser.
 
 ## Usage
 
-FridgeCheck lets users add refrigerated food items and view a countdown dashboard.
+FridgeCheck lets users add refrigerated food items, view a countdown dashboard, persist the inventory, and remove items.
 
 - Add food items with the add-food form.
 - View the countdown dashboard with summary counts and urgency indicators.
-- Storage deadlines are estimated from official FoodSafety.gov recommendations.
+- Persist the inventory via browser LocalStorage (`fridgecheck_inventory`).
+- Remove items after consuming or discarding them.
 
-Planned in upcoming issues: inventory persistence, item removal, and additional dashboard features.
+Planned in upcoming issues: additional dashboard features.
+
+## Deployment
+
+The app is configured for GitHub Pages deployment from the `main` branch root.
+
+1. Push to the `main` branch.
+2. In the repository settings, enable GitHub Pages with source set to the `main` branch / root.
+3. The site will be available at `https://<username>.github.io/fridgecheck/`.
 
 ## Example
 
