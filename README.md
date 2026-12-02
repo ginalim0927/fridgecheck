@@ -53,7 +53,7 @@ The app is configured for GitHub Pages deployment from the `main` branch root.
 
 1. Open a pull request targeting the `main` branch and merge it once approved.
 2. In the repository settings, enable GitHub Pages with source set to the `main` branch / root.
-3. The site will be available at `https://<username>.github.io/fridgecheck/`.
+3. The site will be available at `https://ginalim0927.github.io/fridgecheck/`.
 
 ## Example
 
