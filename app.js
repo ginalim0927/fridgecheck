@@ -6,6 +6,8 @@ import {
   getCountdownLabel,
   getUrgencyLevel,
   isValidStartingDate,
+  sortItemsByUrgency,
+  getSummary,
 } from "./storage.js";
 
 let foods = { source: "", sourceUrl: "", foods: [] };
@@ -21,6 +23,11 @@ const foodPreview = document.getElementById("food-preview");
 const foodError = document.getElementById("food-error");
 const foodStatus = document.getElementById("food-status");
 const inventoryList = document.getElementById("inventory-list");
+const summaryTotal = document.getElementById("summary-total");
+const summaryAttention = document.getElementById("summary-attention");
+const summaryOverdue = document.getElementById("summary-overdue");
+const fridgeHeading = document.getElementById("fridge-heading");
+const fridgeSubtitle = document.getElementById("fridge-subtitle");
 
 function toLocalDateString(date) {
   const year = date.getFullYear();
@@ -42,6 +49,13 @@ function toDateFromLocalString(value) {
 
 function formatDate(date) {
   return toLocalDateString(date);
+}
+
+const DATE_MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+function formatReadableDate(dateStr) {
+  const date = toDateFromLocalString(dateStr);
+  return `${DATE_MONTHS[date.getMonth()]} ${date.getDate()}, ${date.getFullYear()}`;
 }
 
 async function loadFoods() {
@@ -119,19 +133,86 @@ function updatePreview() {
     : `Deadline: ${formatDate(deadline)} (${countdownText})`;
 }
 
+function getFoodEmoji(category) {
+  switch (category) {
+    case "Raw chicken or turkey": return "🍗";
+    case "Raw ground meat": return "🥩";
+    case "Raw steak, pork chops, or roasts": return "🥩";
+    case "Raw salmon": return "🐟";
+    case "Cooked meat or poultry": return "🍖";
+    case "Soup and stew": return "🍲";
+    case "Leftover pizza": return "🍕";
+    case "Raw eggs in shell": return "🥚";
+    case "Hard-boiled eggs": return "🍳";
+    case "Opened deli meat": return "🥪";
+    case "Bacon": return "🥓";
+    case "Other": return "📦";
+    default: return "🧊";
+  }
+}
+
+function getUrgencyInfo(daysRemaining) {
+  const level = getUrgencyLevel(daysRemaining);
+  let label = "Low urgency";
+  if (level === "red") label = "Overdue";
+  else if (level === "orange") label = "Due today";
+  else if (level === "yellow") label = "Moderate urgency";
+  return { level, label };
+}
+
+function renderSummary() {
+  const summary = getSummary(inventory, new Date());
+  summaryTotal.textContent = String(summary.total);
+  summaryAttention.textContent = String(summary.attention);
+  summaryOverdue.textContent = String(summary.overdue);
+  if (fridgeHeading) fridgeHeading.textContent = `My fridge (${summary.total})`;
+  if (fridgeSubtitle) fridgeSubtitle.textContent = "Most urgent first";
+}
+
 function renderInventory() {
   inventoryList.innerHTML = "";
-  const emptyItem = document.createElement("li");
-  emptyItem.textContent = "No items in the fridge yet.";
   if (inventory.length === 0) {
-    inventoryList.appendChild(emptyItem);
+    const emptyLi = document.createElement("li");
+    emptyLi.className = "card empty-state";
+    emptyLi.textContent = "Your fridge is empty. Add your first food item to start tracking.";
+    inventoryList.appendChild(emptyLi);
     return;
   }
-  inventory.forEach((item) => {
+  const sorted = sortItemsByUrgency(inventory, new Date());
+  sorted.forEach((item) => {
     const li = document.createElement("li");
-    li.textContent = item.deadlineType === "package"
-      ? `${item.name} — Category: ${item.category}, Expiration / best-by: ${item.deadline}`
-      : `${item.name} — Category: ${item.category}, Started: ${item.storageDate}, Deadline: ${item.deadline}`;
+    li.className = "card food-card";
+    const emojiWrap = document.createElement("div");
+    emojiWrap.className = "food-card-emoji-wrap";
+    const emojiEl = document.createElement("span");
+    emojiEl.className = "food-card-emoji";
+    emojiEl.textContent = getFoodEmoji(item.category);
+    emojiWrap.appendChild(emojiEl);
+    const body = document.createElement("div");
+    body.className = "food-card-body";
+    const nameEl = document.createElement("h3");
+    nameEl.className = "food-card-name";
+    nameEl.textContent = item.name;
+    const categoryEl = document.createElement("p");
+    categoryEl.className = "food-card-category";
+    categoryEl.textContent = `Category: ${item.category}`;
+    const dateEl = document.createElement("p");
+    dateEl.className = "food-card-date";
+    dateEl.textContent = item.deadlineType === "package"
+      ? `Expiration / best-by: ${formatReadableDate(item.deadline)}`
+      : `${item.dateType === "opening" ? "Opening date" : item.dateType === "cooking" ? "Cooking date" : "Purchase date"}: ${formatReadableDate(item.storageDate)}, Deadline: ${formatReadableDate(item.deadline)}`;
+    body.append(nameEl, categoryEl, dateEl);
+    const right = document.createElement("div");
+    right.className = "food-card-right";
+    const urgencyInfo = getUrgencyInfo(getDaysRemaining(item.deadline, new Date()));
+    const countdownEl = document.createElement("p");
+    countdownEl.className = "food-card-countdown";
+    countdownEl.textContent = getCountdownLabel(getDaysRemaining(item.deadline, new Date()));
+    const urgencyEl = document.createElement("span");
+    urgencyEl.className = `urgency-badge urgency-${urgencyInfo.level}`;
+    urgencyEl.textContent = urgencyInfo.label;
+    right.append(countdownEl, urgencyEl);
+    li.append(emojiWrap, body, right);
     inventoryList.appendChild(li);
   });
 }
@@ -189,7 +270,8 @@ function handleAdd(event) {
     deadlineType,
   });
   resetForm();
-  foodStatus.textContent = `Added item. In-memory items: ${inventory.length}`;
+  foodStatus.textContent = "Food added successfully!";
+  renderSummary();
   renderInventory();
 }
 
@@ -216,4 +298,16 @@ resetForm();
 updateDateLabel();
 updateDateInputVisibility();
 updatePreview();
+renderSummary();
+renderInventory();
 loadFoods();
+
+let lastRenderedDay = getTodayString();
+setInterval(() => {
+  const today = getTodayString();
+  if (today !== lastRenderedDay) {
+    lastRenderedDay = today;
+    renderSummary();
+    renderInventory();
+  }
+}, 60000);

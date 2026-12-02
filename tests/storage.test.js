@@ -8,6 +8,8 @@ import {
   getCountdownLabel,
   getUrgencyLevel,
   isValidStartingDate,
+  sortItemsByUrgency,
+  getSummary,
 } from "../storage.js";
 
 test("uses the agreed LocalStorage key", () => {
@@ -95,4 +97,29 @@ test("rejects future purchase, cooking, and opening dates but allows past and pr
   assert.equal(isValidStartingDate("2026-11-01", false, today), true); // past allowed
   assert.equal(isValidStartingDate("2026-12-01", false, today), true); // present allowed
   assert.equal(isValidStartingDate("2027-06-15", false, today), false); // future rejected
+});
+
+test("sorts items from most urgent to least urgent", () => {
+  const items = [
+    { deadline: "2026-12-06" }, // green — low urgency
+    { deadline: "2026-11-20" }, // red — overdue
+    { deadline: "2026-12-01" }, // orange — due today
+  ];
+  const sorted = sortItemsByUrgency(items, new Date(2026, 11, 1));
+  assert.equal(sorted[0].deadline, "2026-11-20");
+  assert.equal(sorted[1].deadline, "2026-12-01");
+  assert.equal(sorted[2].deadline, "2026-12-06");
+});
+
+test("computes summary counts for total, attention, and overdue items", () => {
+  const items = [
+    { deadline: "2026-12-06" }, // green — not attention
+    { deadline: "2026-12-01" }, // orange — attention
+    { deadline: "2026-11-20" }, // red — overdue
+    { deadline: "2026-12-03" }, // yellow — attention
+  ];
+  const summary = getSummary(items, new Date(2026, 11, 1));
+  assert.equal(summary.total, 4);
+  assert.equal(summary.attention, 2);
+  assert.equal(summary.overdue, 1);
 });

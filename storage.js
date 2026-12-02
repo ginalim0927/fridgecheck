@@ -85,3 +85,29 @@ export function isValidStartingDate(dateValue, isManualEntry, todayValue) {
   if (dateValue > todayValue) return false;
   return true;
 }
+
+// Sort items from most urgent to least urgent.
+export function sortItemsByUrgency(items, today) {
+  const urgencyRank = { red: 0, orange: 1, yellow: 2, green: 3 };
+  return [...items].sort((a, b) => {
+    const daysA = getDaysRemaining(a.deadline, today);
+    const daysB = getDaysRemaining(b.deadline, today);
+    const rankA = urgencyRank[getUrgencyLevel(daysA)] ?? 3;
+    const rankB = urgencyRank[getUrgencyLevel(daysB)] ?? 3;
+    if (rankA !== rankB) return rankA - rankB;
+    return daysA - daysB;
+  });
+}
+
+// Compute summary counts from items: total, attention (0-2 days
+// remaining), and overdue.
+export function getSummary(items, today) {
+  let attention = 0;
+  let overdue = 0;
+  for (const item of items) {
+    const days = getDaysRemaining(item.deadline, today);
+    if (days < 0) overdue += 1;
+    else if (days <= 2) attention += 1;
+  }
+  return { total: items.length, attention, overdue };
+}
