@@ -111,3 +111,10 @@ export function getSummary(items, today) {
   }
   return { total: items.length, attention, overdue };
 }
+
+// Parse raw LocalStorage data into a validated inventory array. Missing,
+// corrupted, or unavailable data results in an empty inventory.
+export function parseInventory(raw) {
+  if (!Array.isArray(raw)) return [];
+  return raw.filter((item) => item && typeof item.deadline === "string");
+}
