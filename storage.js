@@ -75,3 +75,13 @@ export function getUrgencyLevel(daysRemaining) {
   if (daysRemaining <= 2) return "yellow";
   return "green";
 }
+
+// Validate a starting date value (YYYY-MM-DD). Manual package-date
+// entries accept any date; recommended storage start dates must not be
+// in the future.
+export function isValidStartingDate(dateValue, isManualEntry, todayValue) {
+  if (typeof dateValue !== "string" || !dateValue) return false;
+  if (isManualEntry) return true;
+  if (dateValue > todayValue) return false;
+  return true;
+}

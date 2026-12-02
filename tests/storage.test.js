@@ -7,6 +7,7 @@ import {
   getDaysRemaining,
   getCountdownLabel,
   getUrgencyLevel,
+  isValidStartingDate,
 } from "../storage.js";
 
 test("uses the agreed LocalStorage key", () => {
@@ -80,4 +81,18 @@ test("computes whole days correctly across daylight-saving transitions", () => {
 test("rejects invalid input", () => {
   assert.throws(() => calculateDeadline(new Date(2026, 11, 1), -1));
   assert.throws(() => getCountdownLabel(1.5));
+});
+
+test("allows future, present, and past package dates for manual entries", () => {
+  const today = "2026-12-01";
+  assert.equal(isValidStartingDate("2026-12-01", true, today), true); // present
+  assert.equal(isValidStartingDate("2026-11-01", true, today), true); // past
+  assert.equal(isValidStartingDate("2027-06-15", true, today), true); // future
+});
+
+test("rejects future purchase, cooking, and opening dates but allows past and present ones", () => {
+  const today = "2026-12-01";
+  assert.equal(isValidStartingDate("2026-11-01", false, today), true); // past allowed
+  assert.equal(isValidStartingDate("2026-12-01", false, today), true); // present allowed
+  assert.equal(isValidStartingDate("2027-06-15", false, today), false); // future rejected
 });

@@ -18,3 +18,49 @@ body {
 h1 {
   color: var(--fc-accent);
 }
+
+#food-form-section {
+  max-width: 32rem;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+#food-form > div {
+  margin-bottom: 1rem;
+}
+
+label {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-weight: 600;
+}
+
+input[type="text"],
+input[type="date"],
+select {
+  width: 100%;
+  padding: 0.5rem;
+  border: 1px solid var(--fc-accent);
+  border-radius: 4px;
+}
+
+button {
+  background-color: var(--fc-accent);
+  color: #ffffff;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+}
+
+#food-preview,
+#food-status {
+  margin-top: 0.5rem;
+}
+
+#food-error {
+  color: #b00020;
+}
+
+#food-status {
+  color: #2e7d32;
+}

@@ -9,7 +9,33 @@
   <body>
     <main>
       <h1>FridgeCheck</h1>
-      <!-- Inventory UI will be added in later issues. -->
+      <section id="food-form-section">
+        <h2>Add food</h2>
+        <form id="food-form" novalidate>
+          <div>
+            <label for="food-name">Food name</label>
+            <input type="text" id="food-name" name="name" autocomplete="off" />
+          </div>
+          <div>
+            <label for="food-category">Category</label>
+            <select id="food-category" name="category">
+              <option value="" selected disabled>Select a category</option>
+            </select>
+          </div>
+          <div>
+            <label id="food-date-label" for="food-date">Purchase date</label>
+            <input type="date" id="food-date" name="storageDate" />
+            <input type="date" id="food-package-date" name="packageDate" hidden />
+          </div>
+          <div id="food-preview" aria-live="polite"></div>
+          <p id="food-error" role="alert"></p>
+          <p id="food-status" role="status"></p>
+          <button type="submit" id="food-add">Add to Fridge</button>
+        </form>
+      </section>
+      <ul id="inventory-list">
+        <!-- Added items will be listed here in later issues. -->
+      </ul>
     </main>
     <script type="module" src="./app.js"></script>
   </body>
