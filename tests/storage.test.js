@@ -11,7 +11,7 @@ import {
   sortItemsByUrgency,
   getSummary,
   parseInventory,
-} from "../storage.js";
+} from "../src/storage.js";
 
 test("uses the agreed LocalStorage key", () => {
   assert.equal(LOCALSTORAGE_KEY, "fridgecheck_inventory");

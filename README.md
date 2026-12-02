@@ -89,3 +89,37 @@ Storage estimates assume proper food handling and refrigeration at 40°F or belo
 ```bash
 node --test
 ```
+
+## Project Structure
+
+```text
+fridgecheck/
+├── index.html
+├── src/
+│   ├── app.js
+│   ├── storage.js
+│   └── styles.css
+├── data/
+│   └── foods.json
+├── tests/
+│   └── storage.test.js
+├── .github/
+│   └── workflows/
+│       └── tests.yml
+├── Containerfile
+├── package.json
+├── README.md
+├── SPEC.md
+├── AGENTS.md
+├── .gitignore
+└── .containerignore
+```
+
+- `index.html` — single-page application entry point (kept in the repository root for GitHub Pages compatibility).
+- `src/app.js` — application logic and UI wiring.
+- `src/storage.js` — pure storage, deadline, urgency, sorting, and summary logic.
+- `src/styles.css` — application styles.
+- `data/foods.json` — FoodSafety.gov cold food storage dataset.
+- `tests/storage.test.js` — automated tests.
+- `.github/workflows/tests.yml` — GitHub Actions test workflow.
+- `Containerfile`, `package.json`, `README.md`, `SPEC.md`, `AGENTS.md`, `.gitignore`, and `.containerignore` — container, package, and documentation/configuration files.
