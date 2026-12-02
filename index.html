@@ -8,34 +8,72 @@
   </head>
   <body>
     <main>
-      <h1>FridgeCheck</h1>
-      <section id="food-form-section">
-        <h2>Add food</h2>
-        <form id="food-form" novalidate>
-          <div>
-            <label for="food-name">Food name</label>
-            <input type="text" id="food-name" name="name" autocomplete="off" />
-          </div>
-          <div>
-            <label for="food-category">Category</label>
-            <select id="food-category" name="category">
-              <option value="" selected disabled>Select a category</option>
-            </select>
-          </div>
-          <div>
-            <label id="food-date-label" for="food-date">Purchase date</label>
-            <input type="date" id="food-date" name="storageDate" />
-            <input type="date" id="food-package-date" name="packageDate" hidden />
-          </div>
-          <div id="food-preview" aria-live="polite"></div>
-          <p id="food-error" role="alert"></p>
-          <p id="food-status" role="status"></p>
-          <button type="submit" id="food-add">Add to Fridge</button>
-        </form>
+      <header class="site-header">
+        <span class="fridge-icon">🧊</span>
+        <h1>FridgeCheck</h1>
+        <p class="tagline">Good food deserves better than waste.</p>
+      </header>
+
+      <section id="summary-dashboard" aria-label="Fridge summary">
+        <div class="card summary-card">
+          <span class="summary-icon">📦</span>
+          <h2 class="summary-title">Total food items</h2>
+          <p class="summary-value" id="summary-total">0</p>
+        </div>
+        <div class="card summary-card">
+          <span class="summary-icon">⏳</span>
+          <h2 class="summary-title">Items needing attention</h2>
+          <p class="summary-value" id="summary-attention">0</p>
+        </div>
+        <div class="card summary-card">
+          <span class="summary-icon">⚠️</span>
+          <h2 class="summary-title">Overdue items</h2>
+          <p class="summary-value" id="summary-overdue">0</p>
+        </div>
       </section>
-      <ul id="inventory-list">
-        <!-- Added items will be listed here in later issues. -->
-      </ul>
+
+      <div class="dashboard-columns">
+        <section id="food-form-section" class="card">
+          <h2>Add food</h2>
+          <form id="food-form" novalidate>
+            <div>
+              <label for="food-name">Food name</label>
+              <input type="text" id="food-name" name="name" autocomplete="off" />
+            </div>
+            <div>
+              <label for="food-category">Category</label>
+              <select id="food-category" name="category">
+                <option value="" selected disabled>Select a category</option>
+              </select>
+            </div>
+            <div>
+              <label id="food-date-label" for="food-date">Purchase date</label>
+              <input type="date" id="food-date" name="storageDate" />
+              <input type="date" id="food-package-date" name="packageDate" hidden />
+            </div>
+            <div id="food-preview" aria-live="polite"></div>
+            <p id="food-error" role="alert"></p>
+            <p id="food-status" role="status"></p>
+            <button type="submit" id="food-add">Add to Fridge</button>
+          </form>
+        </section>
+
+        <section id="fridge-section">
+          <div class="fridge-header">
+            <h2 id="fridge-heading">My fridge</h2>
+            <p id="fridge-subtitle">Most urgent first</p>
+          </div>
+          <ul id="inventory-list">
+            <!-- Food cards will be rendered here in later issues. -->
+          </ul>
+        </section>
+      </div>
+
+      <section id="food-safety-disclaimer" class="disclaimer">
+        <p>
+          Estimated storage deadlines assume proper refrigeration at 40°F or below. Urgency labels are storage urgency estimates and do not guarantee food safety. Package dates generally indicate quality rather than safety.
+        </p>
+      </section>
     </main>
     <script type="module" src="./app.js"></script>
   </body>

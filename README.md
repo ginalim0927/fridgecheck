@@ -27,7 +27,13 @@ Then open <http://localhost:8080> in your browser.
 
 ## Usage
 
-FridgeCheck is currently in the scaffold stage. The add-item flow, countdown display, urgency colors, and inventory persistence are planned in upcoming issues and are not yet implemented.
+FridgeCheck lets users add refrigerated food items and view a countdown dashboard.
+
+- Add food items with the add-food form.
+- View the countdown dashboard with summary counts and urgency indicators.
+- Storage deadlines are estimated from official FoodSafety.gov recommendations.
+
+Planned in upcoming issues: inventory persistence, item removal, and additional dashboard features.
 
 ## Example
 
