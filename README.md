@@ -11,10 +11,14 @@
 ## Running locally
 
 ```bash
+git clone <repository-url> fridgecheck
+cd fridgecheck
 python3 -m http.server 8000
 ```
 
 Then open <http://localhost:8000> in your browser.
+
+No build step is required for local execution. The app uses plain HTML, CSS, vanilla JavaScript, and JSON files served directly by Python's built-in HTTP server.
 
 ## Running with Podman
 
@@ -46,20 +50,20 @@ The app is configured for GitHub Pages deployment from the `main` branch root.
 
 ## Example
 
-> **Planned:** This example is planned and not yet implemented.
+**Website usage example:** A user adds a chicken stew:
 
-**Input:**
+- Food name: Chicken stew
+- Category: Soup and stew
+- Cooking date: December 1, 2026
+- Estimated storage deadline: December 4, 2026
+- Countdown on December 1, 2026: 3 days left
+- Urgency: Low
 
-```json
-{
-  "name": "Cooked chicken",
-  "category": "Cooked meat or poultry",
-  "storageDate": "2026-12-01",
-  "deadlineType": "recommended"
-}
-```
+**Expected output:** The dashboard lists the item with a countdown of "3 days left" and urgency level "Low".
 
-**Expected output:** The item is listed with a countdown such as "3 days left" and an urgency level.
+No API keys, environment variables, or runtime LLM are required.
+
+Inventory is stored locally in the user's browser via the LocalStorage key `fridgecheck_inventory` and does not synchronize across devices.
 
 ## Settings and defaults
 
