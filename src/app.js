@@ -60,7 +60,7 @@ function formatReadableDate(dateStr) {
 }
 
 async function loadFoods() {
-  const response = await fetch("./data/foods.json");
+  const response = await fetch("../data/foods.json");
   foods = await response.json();
   const categories = Array.from(new Set(foods.foods.map((food) => food.category)));
   foodCategorySelect.innerHTML = "";
