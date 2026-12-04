@@ -2,7 +2,7 @@
 
 ## Problem and Scope
 
-College students who cook at home waste time figuring out when forgotten food in their refrigerators expires. The smallest version is a single-page web application that tracks refrigerated food and displays a color-coded countdown until its recommended storage deadline.
+College students who cook at home waste time figuring out when forgotten food in their refrigerators expires. The smallest version is a single-page web application that tracks refrigerated food and displays a color-coded countdown until its estimated expiration date.
 
 ## Quick Start — Try It Online
 
@@ -50,7 +50,7 @@ To stop the server, press `Ctrl+C` in the terminal. If port 8000 is already in u
 2. Select the appropriate food category.
 3. Enter the requested starting date (purchase, opening, or cooking date), or the package date when applicable.
 4. Add the item to your inventory.
-5. Review its recommended storage deadline, countdown, and urgency indicator on the dashboard.
+5. Review its estimated expiration date, countdown, and urgency indicator on the dashboard.
 6. Remove the item when it has been consumed or discarded.
 
 The dashboard sorts items by urgency and displays summary counts. Inventory is saved automatically in your browser using LocalStorage and remains available after refreshing the page.
@@ -73,7 +73,7 @@ A user adds chicken stew with the following information:
 | Food name | Chicken stew |
 | Category | Soup and stew |
 | Cooking date | December 1, 2026 |
-| Recommended storage deadline | December 4, 2026 |
+| Estimated expiration date | December 4, 2026 |
 | Countdown on December 1, 2026 | 3 days left |
 | Urgency | Low (green) |
 
@@ -96,8 +96,8 @@ Open [http://localhost:8000](http://localhost:8000) and check the following expe
 | Test | Expected result |
 | --- | --- |
 | Open the application | The form and dashboard load successfully. |
-| Add a valid food item | The item appears with its deadline and countdown. |
-| Add items with different deadlines | Urgency colors reflect the countdown and more urgent items appear first. |
+| Add a valid food item | The item appears with its estimated expiration date and countdown. |
+| Add items with different estimated expiration dates | Urgency colors reflect the countdown and more urgent items appear first. |
 | Refresh the page | Previously added items remain in the inventory. |
 | Remove an item | The item disappears from the dashboard. |
 | Submit the form with an empty food name or missing required date | Invalid input is prevented or handled without crashing the application. |
@@ -119,7 +119,7 @@ The automated tests are located in `tests/storage.test.js`. The GitHub Actions w
 To try FridgeCheck, follow the Quick Start or Running Locally instructions above, then:
 
 1. Add at least two refrigerated food items.
-2. Check whether the storage deadlines and countdowns are easy to understand.
+2. Check whether the estimated expiration dates and countdowns are easy to understand.
 3. Refresh the page to verify that the inventory is saved.
 4. Remove an item and try submitting the form with a required field missing.
 5. Report any bugs, confusing steps, or suggested improvements.

@@ -131,7 +131,7 @@ function updatePreview() {
   const countdownText = getCountdownLabel(daysRemaining);
   foodPreview.textContent = isManual
     ? `Expiration / best-by: ${formatDate(deadline)} (${countdownText})`
-    : `Deadline: ${formatDate(deadline)} (${countdownText})`;
+    : `Estimated expiration date: ${formatDate(deadline)} (${countdownText})`;
 }
 
 function getFoodEmoji(category) {
@@ -201,7 +201,7 @@ function renderInventory() {
     dateEl.className = "food-card-date";
     dateEl.textContent = item.deadlineType === "package"
       ? `Expiration / best-by: ${formatReadableDate(item.deadline)}`
-      : `${item.dateType === "opening" ? "Opening date" : item.dateType === "cooking" ? "Cooking date" : "Purchase date"}: ${formatReadableDate(item.storageDate)}, Deadline: ${formatReadableDate(item.deadline)}`;
+      : `${item.dateType === "opening" ? "Opening date" : item.dateType === "cooking" ? "Cooking date" : "Purchase date"}: ${formatReadableDate(item.storageDate)}, Estimated expiration date: ${formatReadableDate(item.deadline)}`;
     body.append(nameEl, categoryEl, dateEl);
     const right = document.createElement("div");
     right.className = "food-card-right";
